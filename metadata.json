@@ -1,0 +1,6 @@
+{
+  "name": "アリ用 蜜エサ皿ジェネレーター",
+  "description": "アリの溺れ防止構造（同心リング・突起・波板・フラット）、スロープ、脚、取っ手を自由に設計してSTLとOpenSCADを出力できる3Dプリント用ジェネレーター。",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
