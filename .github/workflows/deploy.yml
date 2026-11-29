@@ -26,16 +26,18 @@ jobs:
         with:
           node-version: "22"
 
-      - name: Install dependencies
-        run: |
-          if [ -f package-lock.json ]; then
-            npm ci
-          else
-            npm install
-          fi
+      - name: Setup Bun
+        uses: oven-sh/setup-bun@v2
 
-      - name: Build
-        run: npm run build
+      - name: Install & Build
+        run: |
+          if [ -f bun.lock ]; then
+            bun install --frozen-lockfile
+            bun run build
+          else
+            npm install --legacy-peer-deps
+            npm run build
+          fi
 
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3
